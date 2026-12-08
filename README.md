@@ -4,9 +4,6 @@ Interview-ready **Python interview questions and answers**, written the way you 
 
 Aim for **30–60 seconds** per spoken answer.
 
-> [!NOTE]
-> **📝 Correction** notes fix technical details from the original notes. **💡** marks follow-up questions and interview tips. Code examples are collapsed; click to expand.
-
 ## Table of Contents
 
 **Python Basics**
@@ -53,7 +50,18 @@ Aim for **30–60 seconds** per spoken answer.
     | Boolean | `bool` |
     | None | `NoneType` |
 
-    **📝 Correction:** The original list left out `range` (a sequence type) and the binary types `bytes` and `bytearray`. They are added to the table.
+    ```python
+    type(42)          # <class 'int'>
+    type(3.14)        # <class 'float'>
+    type(2 + 3j)      # <class 'complex'>
+    type("hi")        # <class 'str'>
+    type([1, 2])      # <class 'list'>
+    type((1, 2))      # <class 'tuple'>
+    type({"a": 1})    # <class 'dict'>
+    type({1, 2})      # <class 'set'>
+    type(True)        # <class 'bool'>
+    type(None)        # <class 'NoneType'>
+    ```
 
     **[⬆ Back to Top](#table-of-contents)**
 
@@ -79,6 +87,21 @@ Aim for **30–60 seconds** per spoken answer.
 
     Yes. The tuple itself holds references to objects. You cannot replace the list inside the tuple with a different object, but you can mutate the list's contents (e.g., `my_tuple[0].append(4)`).
 
+    ```python
+    nums = [1, 2, 3]
+    nums[0] = 10            # OK: lists are mutable
+    nums.append(4)
+
+    point = (19.07, 72.87)
+    cities = {point: "Mumbai"}   # OK: tuples are hashable
+
+    t = ([1, 2], 3)
+    t[0].append(4)          # OK: mutating the list inside -> ([1, 2, 4], 3)
+
+    point[0] = 0            # TypeError: 'tuple' object does not support item assignment
+    {[1, 2]: "x"}           # TypeError: unhashable type: 'list'
+    ```
+
     **[⬆ Back to Top](#table-of-contents)**
 
 3.  ### What is the difference between `==` and `is`?
@@ -88,6 +111,20 @@ Aim for **30–60 seconds** per spoken answer.
     When you use `==`, Python checks whether two objects have the same data or content (under the hood, it calls the `__eq__()` method). When you use `is`, Python checks whether both variables point to the exact same object in memory—meaning they share the same `id()`.
 
     For example, two separate lists `[1, 2]` and `[1, 2]` are equal with `==`, but `is` returns `False` because they live at different memory addresses. In real code, I use `==` for comparing values, and reserve `is` strictly for checking singletons like `if x is None:`.
+
+    ```python
+    a = [1, 2]
+    b = [1, 2]
+    c = a
+
+    a == b    # True  -> same values
+    a is b    # False -> different objects in memory
+    a is c    # True  -> same object
+
+    x = None
+    if x is None:   # use `is` only for singletons like None
+        print("no value")
+    ```
 
     **[⬆ Back to Top](#table-of-contents)**
 
@@ -99,11 +136,31 @@ Aim for **30–60 seconds** per spoken answer.
 
     It's one of the most heavily used structures in Python—I reach for it whenever I need fast lookups, frequency counting, caching, or representing structured JSON-like records.
 
+    ```python
+    user = {"name": "Aarav", "age": 25}
+
+    user["city"] = "Pune"          # insert: O(1)
+    user["age"]                    # lookup: O(1) -> 25
+    user.get("email", "N/A")       # safe lookup with a default
+    del user["city"]               # delete: O(1)
+
+    for key, value in user.items():
+        print(key, value)
+    ```
+
     **[⬆ Back to Top](#table-of-contents)**
 
 5.  ### What is the main benefit of using a dictionary?
 
     The biggest benefit is O(1) average-time complexity for lookups, insertions, and deletions regardless of how large the dataset grows. Instead of scanning through every element like you would in a list—which takes O(n) time—a dictionary hashes the key to jump directly to its memory slot. Plus, since Python 3.7, it preserves insertion order while keeping that O(1) speed.
+
+    ```python
+    users_list = [("u1", "Aarav"), ("u2", "Priya")]
+    name = next(n for uid, n in users_list if uid == "u2")   # O(n): scans every item
+
+    users_dict = {"u1": "Aarav", "u2": "Priya"}
+    name = users_dict["u2"]                                   # O(1): direct hash lookup
+    ```
 
     **[⬆ Back to Top](#table-of-contents)**
 
@@ -114,6 +171,20 @@ Aim for **30–60 seconds** per spoken answer.
     Under the hood, Python dictionaries are implemented as hash tables. When you insert a key, Python runs `hash()` on it to compute a memory slot for O(1) constant-time lookup. If you used a mutable object like a list or dict as a key and modified it later, its hash value would change—meaning Python wouldn't be able to find it again in memory.
 
     Interestingly, instances of custom classes are also hashable by default because their hash is based on their memory ID, unless you override `__eq__` without defining `__hash__`.
+
+    ```python
+    class Point:
+        pass
+
+    d = {}
+    d["name"] = 1        # str   -> OK
+    d[42] = 2            # int   -> OK
+    d[(1, 2)] = 3        # tuple of immutables -> OK
+    d[Point()] = 4       # custom object -> OK (hash based on identity)
+
+    d[[1, 2]] = 5        # TypeError: unhashable type: 'list'
+    d[(1, [2])] = 6      # TypeError: the tuple contains a list
+    ```
 
     **[⬆ Back to Top](#table-of-contents)**
 
@@ -129,6 +200,15 @@ Aim for **30–60 seconds** per spoken answer.
 
     So I use a `for` loop for definite iteration over collections, and a `while` loop for indefinite iteration—like polling an API or waiting for valid user input—making sure there's always a clear exit condition to avoid an infinite loop.
 
+    ```python
+    for fruit in ["apple", "banana", "mango"]:   # definite: walk a collection
+        print(fruit)
+
+    attempts = 0
+    while attempts < 3:                            # indefinite: loop while a condition holds
+        attempts += 1                              # clear exit condition
+    ```
+
     **[⬆ Back to Top](#table-of-contents)**
 
 8.  ### How do you break out of a loop in Python?
@@ -139,16 +219,11 @@ Aim for **30–60 seconds** per spoken answer.
 
     It's super useful when searching for an item in a large list; once you find a match, calling `break` saves unnecessary CPU work.
 
-    <details>
-    <summary><b>Code example</b></summary>
-
     ```python
     for x in range(10):
         if x == 5:
             break
     ```
-
-    </details>
 
     **[⬆ Back to Top](#table-of-contents)**
 
@@ -160,16 +235,11 @@ Aim for **30–60 seconds** per spoken answer.
 
     I use it as an early-exit guard clause inside loops—for example, skipping `None` values or invalid records at the top of a loop so the main processing logic stays clean and un-nested.
 
-    <details>
-    <summary><b>Code example</b></summary>
-
     ```python
     for x in range(10):
         if x % 2 == 0:
             continue  # Skip even numbers
     ```
-
-    </details>
 
     **[⬆ Back to Top](#table-of-contents)**
 
@@ -181,15 +251,15 @@ Aim for **30–60 seconds** per spoken answer.
 
     Because of that lazy behavior, `range(10_000_000)` uses almost zero memory, making it fast and lightweight for large loops.
 
-    <details>
-    <summary><b>Code example</b></summary>
-
     ```python
-    for i in range(0, 10, 2):  # Generates 0, 2, 4, 6, 8
+    list(range(5))           # [0, 1, 2, 3, 4]
+    list(range(2, 6))        # [2, 3, 4, 5]
+    list(range(0, 10, 2))    # [0, 2, 4, 6, 8]
+    list(range(5, 0, -1))    # [5, 4, 3, 2, 1]
+
+    for i in range(0, 10, 2):
         print(i)
     ```
-
-    </details>
 
     **[⬆ Back to Top](#table-of-contents)**
 
@@ -200,6 +270,20 @@ Aim for **30–60 seconds** per spoken answer.
     They combine a loop, an expression, and an optional `if` filter inside square brackets—like `[x**2 for x in range(10) if x % 2 == 0]`. Under the hood, they are also slightly faster than a standard `for` loop because they avoid repeated `.append()` method calls.
 
     I use them for simple transformations and filtering, though if the logic gets too complex or nested, I switch back to a regular `for` loop to keep the code easy to read.
+
+    ```python
+    # Regular loop
+    squares = []
+    for x in range(10):
+        if x % 2 == 0:
+            squares.append(x**2)
+
+    # Same thing as a list comprehension
+    squares = [x**2 for x in range(10) if x % 2 == 0]   # [0, 4, 16, 36, 64]
+
+    # Dict and set comprehensions work the same way
+    lengths = {word: len(word) for word in ["hi", "hello"]}   # {'hi': 2, 'hello': 5}
+    ```
 
     **[⬆ Back to Top](#table-of-contents)**
 
@@ -215,6 +299,14 @@ Aim for **30–60 seconds** per spoken answer.
 
     I mainly use them for short, throwaway callbacks passed into higher-order functions like `sorted()`, `map()`, or `filter()`—such as sorting a list of dictionaries by a specific key—where writing a full `def` function would be overkill.
 
+    ```python
+    square = lambda x: x**2
+    square(4)    # 16
+
+    users = [{"name": "Priya", "age": 30}, {"name": "Aarav", "age": 25}]
+    sorted(users, key=lambda u: u["age"])   # sort by age
+    ```
+
     **[⬆ Back to Top](#table-of-contents)**
 
 13. ### What is the difference between `return` and `yield`?
@@ -224,6 +316,21 @@ Aim for **30–60 seconds** per spoken answer.
     When a function hits `return`, it sends a single value back to the caller and destroys its local variables. When a function hits `yield`, it turns into a generator—it hands back a value, freezes its local state in memory, and picks up right where it left off the next time it's called.
 
     So I use `return` when I need a single final result, and `yield` when I want to stream a sequence of values efficiently over time.
+
+    ```python
+    def get_squares(n):
+        return [i * i for i in range(n)]   # builds the whole list, then exits
+
+    def gen_squares(n):
+        for i in range(n):
+            yield i * i                    # pauses here after each value
+
+    get_squares(3)      # [0, 1, 4]
+
+    g = gen_squares(3)
+    next(g)             # 0
+    next(g)             # 1  (resumed where it left off)
+    ```
 
     **[⬆ Back to Top](#table-of-contents)**
 
@@ -235,18 +342,17 @@ Aim for **30–60 seconds** per spoken answer.
 
     In modern Python, I usually prefer list comprehensions over `map()` and `filter()` because they're more readable, and built-in functions like `sum()` or `math.prod()` over `reduce()` unless I have custom cumulative logic.
 
-    <details>
-    <summary><b>Code example</b></summary>
-
     ```python
     from functools import reduce
 
-    squares = map(lambda x: x**2, [1, 2, 3])
-    evens = filter(lambda x: x % 2 == 0, [1, 2, 3, 4])
-    product = reduce(lambda x, y: x * y, [1, 2, 3, 4])  # Returns 24
-    ```
+    squares = list(map(lambda x: x**2, [1, 2, 3]))            # [1, 4, 9]
+    evens = list(filter(lambda x: x % 2 == 0, [1, 2, 3, 4]))  # [2, 4]
+    product = reduce(lambda x, y: x * y, [1, 2, 3, 4])        # 24
 
-    </details>
+    # The same with comprehensions and built-ins
+    squares = [x**2 for x in [1, 2, 3]]
+    evens = [x for x in [1, 2, 3, 4] if x % 2 == 0]
+    ```
 
     **[⬆ Back to Top](#table-of-contents)**
 
@@ -257,6 +363,19 @@ Aim for **30–60 seconds** per spoken answer.
     The single asterisk `*args` collects any extra positional arguments into a tuple, while the double asterisk `**kwargs` collects any extra keyword arguments into a dictionary. The names `args` and `kwargs` are just conventions—it's actually the single and double asterisks that do the unpacking and packing.
 
     I use them frequently when writing wrappers, decorators, or when subclassing and passing arguments up to a parent class's `__init__` method via `super().__init__(*args, **kwargs)`.
+
+    ```python
+    def log(*args, **kwargs):
+        print(args)      # tuple of positional arguments
+        print(kwargs)    # dict of keyword arguments
+
+    log(1, 2, level="info", user="Aarav")
+    # (1, 2)
+    # {'level': 'info', 'user': 'Aarav'}
+
+    nums = [1, 2, 3]
+    print(*nums, sep="-")    # unpacking when calling -> 1-2-3
+    ```
 
     **[⬆ Back to Top](#table-of-contents)**
 
@@ -272,6 +391,16 @@ Aim for **30–60 seconds** per spoken answer.
 
     So putting execution code inside this block ensures that tests or script-level logic only run when you execute the file directly, and won't accidentally trigger when someone imports a function from it.
 
+    ```python
+    # utils.py
+    def add(a, b):
+        return a + b
+
+    if __name__ == "__main__":
+        # Runs with `python utils.py`, but NOT on `import utils`
+        print(add(2, 3))
+    ```
+
     **[⬆ Back to Top](#table-of-contents)**
 
 17. ### How do you handle exceptions in Python?
@@ -281,6 +410,20 @@ Aim for **30–60 seconds** per spoken answer.
     You put the risky code inside the `try` block, and catch specific exceptions in the `except` block. If no error happens, the `else` block runs, and regardless of whether an error occurred or not, the `finally` block always executes.
 
     In practice, I always catch specific exceptions—like `ValueError` or `KeyError`—rather than a bare `except:`, and I use `finally` (or a `with` context manager) to clean up resources like closing database connections or files.
+
+    ```python
+    def parse_age(text):
+        try:
+            age = int(text)
+        except ValueError:                 # catch a specific exception
+            print("Not a valid number")
+            return None
+        else:
+            print("Parsed successfully")   # runs only if no exception
+            return age
+        finally:
+            print("Done")                  # always runs, even after return
+    ```
 
     **[⬆ Back to Top](#table-of-contents)**
 
@@ -296,9 +439,6 @@ Aim for **30–60 seconds** per spoken answer.
 
     Without `self`, a method wouldn't know which object's variables to read or update, and any variables defined inside a method would just be treated as temporary local variables rather than being saved to that specific object.
 
-    <details>
-    <summary><b>Code example</b></summary>
-
     ```python
     class User:
         def __init__(self, name):
@@ -313,8 +453,6 @@ Aim for **30–60 seconds** per spoken answer.
     print(u1.greet())  # Python translates this to: User.greet(u1) -> "Hello, Aarav"
     print(u2.greet())  # Python translates this to: User.greet(u2) -> "Hello, Priya"
     ```
-
-    </details>
 
     **💡 Is `self` a reserved keyword?** Technically, no. You could name it `this` or `obj` and Python would still work, as long as it is the first parameter. However, using `self` is a strict PEP 8 convention that all Python developers follow.
 
@@ -334,9 +472,6 @@ Aim for **30–60 seconds** per spoken answer.
     | Modifies instance state? | Yes | No | No |
     | Modifies class state? | Yes (via `self.__class__`) | Yes | No |
     | Common use case | Standard object behavior | Factory methods / alternative constructors | Utility / validation functions |
-
-    <details>
-    <summary><b>Code example</b></summary>
 
     ```python
     from datetime import date
@@ -364,10 +499,6 @@ Aim for **30–60 seconds** per spoken answer.
     print(Employee.is_workday(date(2026, 12, 7)))  # True (Monday)
     ```
 
-    </details>
-
-    **📝 Correction:** The original example called `is_workday(some_date)` with an undefined variable. It now passes a real `date`.
-
     **[⬆ Back to Top](#table-of-contents)**
 
 ---
@@ -382,16 +513,25 @@ Aim for **30–60 seconds** per spoken answer.
 
     They are essential for memory efficiency—for example, when reading a massive 10GB log file line by line without crashing your RAM.
 
-    <details>
-    <summary><b>Code example</b></summary>
-
     ```python
     def my_generator():
         yield 1
         yield 2
-    ```
 
-    </details>
+    gen = my_generator()
+    next(gen)    # 1
+    next(gen)    # 2
+    next(gen)    # raises StopIteration
+
+    # Generator expression: lazy, almost no memory
+    total = sum(x * x for x in range(10_000_000))
+
+    # Reading a huge file line by line
+    def read_lines(path):
+        with open(path) as f:
+            for line in f:
+                yield line.rstrip("\n")
+    ```
 
     **[⬆ Back to Top](#table-of-contents)**
 
@@ -402,6 +542,30 @@ Aim for **30–60 seconds** per spoken answer.
     Every generator is an iterator, but not every iterator is a generator. To build a standard iterator, you have to write a full class implementing both `__iter__()` and `__next__()` and manually raise `StopIteration` when done. With a generator, Python automatically implements those methods and handles state suspension for you whenever it hits `yield`.
 
     So in practice, I almost always use generators because they require way less boilerplate code and are much cleaner to read, unless I need a complex stateful object with extra custom methods.
+
+    ```python
+    # Iterator: a full class with __iter__ and __next__
+    class CountUp:
+        def __init__(self, limit):
+            self.current, self.limit = 0, limit
+
+        def __iter__(self):
+            return self
+
+        def __next__(self):
+            if self.current >= self.limit:
+                raise StopIteration
+            self.current += 1
+            return self.current
+
+    # Generator: same behavior, far less code
+    def count_up(limit):
+        for i in range(1, limit + 1):
+            yield i
+
+    list(CountUp(3))     # [1, 2, 3]
+    list(count_up(3))    # [1, 2, 3]
+    ```
 
     **[⬆ Back to Top](#table-of-contents)**
 
@@ -414,9 +578,6 @@ Aim for **30–60 seconds** per spoken answer.
     In real-world projects, I use decorators to keep cross-cutting concerns out of my core business logic—for example, handling user authentication in web frameworks, logging execution times, caching results, or retrying failed API calls.
 
     Interviewers frequently ask you to write a simple logging or timer decorator. Keep this template memorized:
-
-    <details>
-    <summary><b>Code example</b></summary>
 
     ```python
     import functools
@@ -439,10 +600,6 @@ Aim for **30–60 seconds** per spoken answer.
     process_data(1000000)
     ```
 
-    </details>
-
-    **📝 Correction:** Use `time.perf_counter()` rather than `time.time()` to measure durations. It is a high-resolution clock that isn't affected by system clock changes.
-
     **💡 Two pro-tips that impress interviewers:**
 
     - **Mention `*args` and `**kwargs`:** "I use `*args` and `**kwargs` in the wrapper so the decorator works on any function regardless of its parameters" shows practical experience.
@@ -462,6 +619,19 @@ Aim for **30–60 seconds** per spoken answer.
 
     So if I have a list of lists and mutate an inner element in a shallow copy, the original list also changes. I use a shallow copy for flat data to save memory, and a deep copy when working with nested JSON or state objects where I need complete isolation.
 
+    ```python
+    import copy
+
+    original = [[1, 2], [3, 4]]
+    shallow = copy.copy(original)
+    deep = copy.deepcopy(original)
+
+    original[0].append(99)
+
+    shallow[0]    # [1, 2, 99] -> shares the nested list
+    deep[0]       # [1, 2]     -> fully independent
+    ```
+
     **[⬆ Back to Top](#table-of-contents)**
 
 24. ### Explain context managers.
@@ -471,6 +641,35 @@ Aim for **30–60 seconds** per spoken answer.
     Under the hood, a context manager is any object that implements two dunder methods: `__enter__()`, which runs when entering the `with` block and acquires the resource, and `__exit__()`, which is guaranteed to run when leaving the block—even if an exception occurs inside it.
 
     The classic example is `with open('file.txt') as f:`, which ensures the file is always closed properly without needing verbose `try...finally` boilerplate. In real projects, I also write custom context managers using `@contextmanager` to manage database transactions, locks, or temporary environment states.
+
+    ```python
+    import time
+    from contextlib import contextmanager
+
+    # Built-in: the file closes automatically, even on error
+    with open("file.txt") as f:
+        data = f.read()
+
+    # Class-based context manager
+    class Timer:
+        def __enter__(self):
+            self.start = time.perf_counter()
+            return self
+
+        def __exit__(self, exc_type, exc, tb):
+            print(f"took {time.perf_counter() - self.start:.4f}s")
+            return False    # don't swallow exceptions
+
+    # Generator-based context manager
+    @contextmanager
+    def transaction(conn):
+        try:
+            yield conn
+            conn.commit()
+        except Exception:
+            conn.rollback()
+            raise
+    ```
 
     **[⬆ Back to Top](#table-of-contents)**
 
@@ -484,11 +683,34 @@ Aim for **30–60 seconds** per spoken answer.
 
     My top favorites are `dict`, `collections.deque`, and `set`. I rely heavily on `dict` because its hash table implementation gives O(1) average-time lookups while preserving insertion order. Whenever I'm building queues, sliding windows, or BFS algorithms, `deque` is my go-to because it gives O(1) appends and pops from both ends—unlike a list where `pop(0)` is O(n). And for fast membership testing or deduplicating large datasets, `set` keeps the code clean and O(1) fast.
 
+    ```python
+    from collections import Counter, defaultdict, deque
+
+    counts = Counter("mississippi")    # Counter({'i': 4, 's': 4, 'p': 2, 'm': 1})
+
+    groups = defaultdict(list)
+    groups["fruits"].append("apple")   # no KeyError for a missing key
+
+    queue = deque([1, 2, 3])
+    queue.popleft()                    # 1, in O(1)
+
+    unique = set([1, 2, 2, 3])         # {1, 2, 3}
+    3 in unique                        # O(1) membership test
+    ```
+
     **[⬆ Back to Top](#table-of-contents)**
 
 26. ### Explain containers like lists and dictionaries, and when to use each.
 
     Containers in Python are objects that hold references to other objects. A `list` is an ordered, mutable dynamic array—it's best when order matters, duplicates are allowed, and you need to access items by integer index or iterate sequentially. A `dict` is a mutable key-value mapping backed by a hash table—I use it whenever I need to associate unique keys with values for instant lookups, grouping, or counting.
+
+    ```python
+    tasks = ["write", "test", "deploy"]    # order matters, index access
+    tasks[0]                               # 'write'
+
+    stock = {"apple": 10, "mango": 4}      # unique key -> value
+    stock["mango"]                         # 4
+    ```
 
     **[⬆ Back to Top](#table-of-contents)**
 
@@ -508,6 +730,21 @@ Aim for **30–60 seconds** per spoken answer.
 
     **💡 Going deeper:** In CPython each `deque` block holds 64 items. The trade-off is that random access in the middle degrades to O(n), so a `list` is still better when you need indexing and slicing.
 
+    ```python
+    from collections import deque
+
+    q = deque([1, 2, 3])
+    q.append(4)         # right end: O(1)
+    q.appendleft(0)     # left end:  O(1)
+    q.popleft()         # 0 -> O(1), while list.pop(0) is O(n)
+    q.pop()             # 4
+
+    window = deque(maxlen=3)        # sliding window keeps only the last 3 items
+    for x in [1, 2, 3, 4, 5]:
+        window.append(x)
+    # deque([3, 4, 5], maxlen=3)
+    ```
+
     **[⬆ Back to Top](#table-of-contents)**
 
 28. ### What is the difference between an array and a list?
@@ -517,6 +754,19 @@ Aim for **30–60 seconds** per spoken answer.
     Under the hood, a Python list actually stores an array of pointers to objects scattered across memory, which gives it flexibility to mix integers, strings, and objects, but adds significant memory overhead. An array stores raw, contiguous values directly in memory—just like in C—making it far more compact and much faster for numerical operations.
 
     So I use a standard list for everyday general-purpose collections, and I reach for NumPy arrays whenever I'm doing heavy math, matrix operations, or processing large numerical datasets.
+
+    ```python
+    from array import array
+    import numpy as np
+
+    mixed = [1, "two", 3.0]          # list: any types (pointers to objects)
+    ints = array("i", [1, 2, 3])     # array: one type, stored contiguously
+
+    nums = np.array([1, 2, 3])
+    nums * 2                         # array([2, 4, 6]) -> vectorized math, no loop
+
+    ints.append("x")                 # TypeError: array only holds ints
+    ```
 
     **[⬆ Back to Top](#table-of-contents)**
 
@@ -532,7 +782,7 @@ Aim for **30–60 seconds** per spoken answer.
 
     In practice, the GIL isn't a bottleneck for I/O-bound tasks like network requests or database queries—because threads release the GIL while waiting—but for heavy CPU-bound tasks, I bypass the GIL using the `multiprocessing` module instead.
 
-    **📝 Update:** Since Python 3.13 there is an optional **free-threaded build** with no GIL (PEP 703), officially supported from Python 3.14. The default CPython build still has the GIL. Mentioning this shows you're current.
+    Since Python 3.13 there's also an optional free-threaded build without the GIL (PEP 703), officially supported from Python 3.14, but the default CPython build still has the GIL.
 
     **[⬆ Back to Top](#table-of-contents)**
 
@@ -544,13 +794,49 @@ Aim for **30–60 seconds** per spoken answer.
 
     As a rule of thumb, I use multithreading (or `asyncio`) for I/O-bound work like scraping APIs or reading files, and multiprocessing for CPU-bound work like image processing, data crunching, or machine learning.
 
+    ```python
+    from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
+    from urllib.request import urlopen
+
+    def fetch(url):                    # I/O-bound: waits on the network
+        with urlopen(url) as response:
+            return response.status
+
+    def crunch(n):                     # CPU-bound: pure computation
+        return sum(i * i for i in range(n))
+
+    if __name__ == "__main__":
+        with ThreadPoolExecutor() as pool:       # threads for I/O
+            print(list(pool.map(fetch, ["https://example.com"] * 5)))
+
+        with ProcessPoolExecutor() as pool:      # processes for CPU (bypasses the GIL)
+            print(list(pool.map(crunch, [10**6] * 4)))
+    ```
+
     **[⬆ Back to Top](#table-of-contents)**
 
 31. ### What happens when you append to a Python list that has no remaining capacity?
 
     Because a Python list is implemented as a contiguous dynamic array of object pointers, running out of capacity triggers a reallocation and over-allocation step. CPython allocates a larger contiguous block of memory—growing capacity by roughly 12.5% (about 1.125x) using the formula `(newsize + (newsize >> 3) + 6) & ~3`—copies all existing object pointers over to the new block, frees the old block, and inserts the new item. While a single resize takes O(n) time, over-allocating ensures that `.append()` remains O(1) amortized time.
 
-    **📝 Correction:** Since CPython 3.9 the growth formula ends with `& ~3`, which rounds the new capacity down to a multiple of 4. The original formula left that part out.
+    ```python
+    import sys
+
+    lst = []
+    prev = sys.getsizeof(lst)
+    for i in range(20):
+        lst.append(i)
+        size = sys.getsizeof(lst)
+        if size != prev:
+            print(f"len={len(lst)} -> {size} bytes")
+            prev = size
+
+    # 64-bit CPython 3.12:
+    # len=1 -> 88 bytes    (4 slots)
+    # len=5 -> 120 bytes   (8 slots)
+    # len=9 -> 184 bytes   (16 slots)
+    # len=17 -> 248 bytes  (24 slots)
+    ```
 
     **[⬆ Back to Top](#table-of-contents)**
 
@@ -558,13 +844,39 @@ Aim for **30–60 seconds** per spoken answer.
 
     When you initialize an empty list `[]`, CPython optimizes memory by allocating zero slots for the underlying pointer array—only the base `PyListObject` header exists. The moment you call `.append()` for the very first time, CPython allocates an initial buffer of 4 element slots (not just 1), places the pointer to your item in index 0, and leaves 3 extra slots pre-allocated so the next three appends don't trigger another memory allocation.
 
+    ```python
+    import sys
+
+    lst = []
+    sys.getsizeof(lst)    # 56 bytes -> header only, zero slots
+
+    lst.append(1)
+    sys.getsizeof(lst)    # 88 bytes -> 56 + 4 slots x 8 bytes
+    ```
+
     **[⬆ Back to Top](#table-of-contents)**
 
 33. ### What is generator contravariance?
 
     In Python static typing (`typing.Generator[YieldType, SendType, ReturnType]`), a generator takes three type parameters—and `SendType` is contravariant because it represents data sent into the generator via `.send()`. While `YieldType` and `ReturnType` are covariant (what comes out), `SendType` is contravariant because if a caller expects to send a `Dog` into a generator, a generator that accepts any `Animal` (a supertype) can safely handle it. That's why a `Generator[int, Animal, None]` can be used wherever a `Generator[int, Dog, None]` is expected.
 
-    **📝 Correction:** The original closing line ("`Generator[int, None, None]` is compatible where `Generator[int, Any, None]` isn't") was wrong. `Any` is compatible with every type, so that comparison doesn't show contravariance. The `Animal`/`Dog` example above does.
+    ```python
+    from typing import Generator
+
+    class Animal: ...
+    class Dog(Animal): ...
+
+    def feeder() -> Generator[None, Animal, None]:
+        while True:
+            animal = yield            # accepts any Animal via .send()
+            print("fed", animal)
+
+    def run(gen: Generator[None, Dog, None]) -> None:
+        next(gen)
+        gen.send(Dog())
+
+    run(feeder())   # OK: SendType is contravariant, so an Animal-accepting generator can take a Dog
+    ```
 
     **[⬆ Back to Top](#table-of-contents)**
 
@@ -573,6 +885,17 @@ Aim for **30–60 seconds** per spoken answer.
     Yes—PEP 632 is the proposal that officially deprecated the legacy `distutils` module in Python 3.10 and scheduled its complete removal in Python 3.12. `distutils` was unmaintained for years and lacked modern packaging features, so PEP 632 pushed the ecosystem to migrate to modern build backends like `setuptools`, `hatchling`, or `pyproject.toml`-based workflows.
 
     **💡 Tip:** If you ever don't recall a specific PEP number in an interview, never bluff. Say: *"I don't recall that exact PEP number off the top of my head, though if it relates to [topic], here's how I approach it..."*
+
+    ```toml
+    # pyproject.toml -> the modern replacement for distutils / setup.py
+    [build-system]
+    requires = ["setuptools>=61"]
+    build-backend = "setuptools.build_meta"
+
+    [project]
+    name = "my-package"
+    version = "0.1.0"
+    ```
 
     **[⬆ Back to Top](#table-of-contents)**
 
@@ -584,11 +907,33 @@ Aim for **30–60 seconds** per spoken answer.
 
     Hash tables map keys to array indices using a hash function for O(1) average lookup. When two keys hash to the same index, it's resolved via chaining (storing a linked list or bucket at that slot) or open addressing (probing for the next free slot, which Python dictionaries use).
 
+    ```python
+    slots = 8
+    hash(1) % slots    # 1
+    hash(9) % slots    # 1 -> both keys want slot 1: a collision
+
+    d = {1: "a", 9: "b"}   # still works: open addressing probes for another free slot
+    d[9]                   # 'b'
+    ```
+
     **[⬆ Back to Top](#table-of-contents)**
 
 36. ### Array/List vs. Linked List?
 
     Arrays store elements contiguously in memory, giving O(1) random access by index and great cache locality, but O(n) insertions in the middle. Linked lists store nodes with pointers, giving O(1) insertions/deletions if you have the node reference, but O(n) lookup time.
+
+    ```python
+    class Node:
+        def __init__(self, val, next=None):
+            self.val, self.next = val, next
+
+    head = Node(1, Node(2, Node(3)))    # 1 -> 2 -> 3
+    head.next = Node(9, head.next)      # insert after head: O(1) -> 1 -> 9 -> 2 -> 3
+
+    arr = [1, 2, 3]
+    arr[2]              # O(1) index access
+    arr.insert(1, 9)    # O(n): shifts every element after index 1
+    ```
 
     **[⬆ Back to Top](#table-of-contents)**
 
@@ -596,17 +941,77 @@ Aim for **30–60 seconds** per spoken answer.
 
     BFS explores level by level using a queue (`deque`), making it ideal for finding the shortest path in unweighted graphs. DFS explores as deep as possible first using recursion or a stack, making it great for cycle detection, topological sorting, and tree traversals.
 
+    ```python
+    from collections import deque
+
+    graph = {"A": ["B", "C"], "B": ["D"], "C": ["D"], "D": []}
+
+    def bfs(start):
+        seen, queue, order = {start}, deque([start]), []
+        while queue:
+            node = queue.popleft()          # FIFO -> level by level
+            order.append(node)
+            for nxt in graph[node]:
+                if nxt not in seen:
+                    seen.add(nxt)
+                    queue.append(nxt)
+        return order
+
+    def dfs(node, seen=None):
+        if seen is None:
+            seen = set()
+        seen.add(node)
+        order = [node]
+        for nxt in graph[node]:             # go deep first via recursion
+            if nxt not in seen:
+                order += dfs(nxt, seen)
+        return order
+
+    bfs("A")    # ['A', 'B', 'C', 'D']
+    dfs("A")    # ['A', 'B', 'D', 'C']
+    ```
+
     **[⬆ Back to Top](#table-of-contents)**
 
 38. ### Stack vs. Queue?
 
     A Stack is LIFO (Last-In, First-Out)—used in function call stacks, undo features, and bracket matching. A Queue is FIFO (First-In, First-Out)—used in task scheduling and BFS. In Python, I use `collections.deque` for O(1) operations on both.
 
+    ```python
+    from collections import deque
+
+    stack = []
+    stack.append(1)
+    stack.append(2)
+    stack.pop()         # 2 -> LIFO
+
+    queue = deque()
+    queue.append(1)
+    queue.append(2)
+    queue.popleft()     # 1 -> FIFO
+    ```
+
     **[⬆ Back to Top](#table-of-contents)**
 
 39. ### How do you find duplicates or Two-Sum in O(n)?
 
     Instead of a nested O(n²) loop, I make a single pass while storing seen elements or complements in a hash set or dictionary. Since hash lookups take O(1) time on average, the total runtime drops to O(n) time and O(n) space.
+
+    ```python
+    def two_sum(nums, target):
+        seen = {}                          # value -> index
+        for i, n in enumerate(nums):
+            if target - n in seen:         # O(1) lookup
+                return [seen[target - n], i]
+            seen[n] = i
+        return []
+
+    def has_duplicates(nums):
+        return len(nums) != len(set(nums))
+
+    two_sum([2, 7, 11, 15], 9)     # [0, 1]
+    has_duplicates([1, 2, 3, 1])   # True
+    ```
 
     **[⬆ Back to Top](#table-of-contents)**
 
@@ -634,17 +1039,63 @@ Aim for **30–60 seconds** per spoken answer.
     - **Types of tests:** Unit tests (isolated functions using `pytest` or `unittest`), integration tests (components/APIs working together), and regression tests (ensuring bug fixes stay fixed).
     - **How you test:** Mocking/stubbing external APIs and databases (`unittest.mock`), testing edge cases (empty inputs, nulls, boundary values, large inputs), and Test-Driven Development (TDD)—writing a failing test before fixing a bug.
 
+    ```python
+    # app.py
+    def apply_discount(price, percent):
+        return round(price * (1 - percent / 100), 2)
+
+    # test_app.py -> run with `pytest`
+    def test_apply_discount():
+        assert apply_discount(100, 10) == 90
+
+    def test_zero_discount():
+        assert apply_discount(50, 0) == 50
+    ```
+
     **[⬆ Back to Top](#table-of-contents)**
 
 42. ### How do you test a bug fix?
 
     I follow a test-driven approach: first, I write a failing unit test that reproduces the exact bug. Then I fix the root cause, verify the new test passes, and run the full regression suite to guarantee nothing else broke.
 
+    ```python
+    # 1. Reproduce: this test fails before the fix (ZeroDivisionError)
+    def test_average_of_empty_list_returns_zero():
+        assert average([]) == 0
+
+    # 2. Fix the root cause
+    def average(nums):
+        if not nums:
+            return 0
+        return sum(nums) / len(nums)
+
+    # 3. The test passes -> run the full suite to catch regressions
+    ```
+
     **[⬆ Back to Top](#table-of-contents)**
 
 43. ### What are mocks and fixtures?
 
     Mocks simulate external dependencies like network calls or databases so unit tests stay fast and deterministic. Fixtures—like in `pytest`—provide reusable setup and teardown data states so tests stay clean and DRY.
+
+    ```python
+    import pytest
+    from unittest.mock import patch
+
+    from app import fetch_status, greet
+
+    @pytest.fixture
+    def user():
+        return {"id": 1, "name": "Aarav"}      # reusable test data
+
+    def test_greet(user):
+        assert greet(user) == "Hello, Aarav"
+
+    @patch("app.requests.get")                 # replace the real HTTP call
+    def test_fetch_status(mock_get):
+        mock_get.return_value.status_code = 200
+        assert fetch_status("https://api.example.com") == 200
+    ```
 
     **[⬆ Back to Top](#table-of-contents)**
 
@@ -660,6 +1111,18 @@ Aim for **30–60 seconds** per spoken answer.
 
     Before writing major code, I make sure my changes are small, atomic, well-tested, and backed by a clear PR description explaining the 'why' behind my approach.
 
+    ```bash
+    git clone https://github.com/org/project.git && cd project
+    pip install -e ".[dev]"        # set up locally
+    pytest                         # establish a working baseline
+
+    git blame src/module.py        # why was this line written this way?
+
+    git bisect start               # binary-search for the commit that broke it
+    git bisect bad                 # current commit is broken
+    git bisect good v1.2.0         # last known good release
+    ```
+
     **[⬆ Back to Top](#table-of-contents)**
 
 45. ### Walk me through how you refactor and optimize legacy code without breaking existing functionality.
@@ -669,6 +1132,19 @@ Aim for **30–60 seconds** per spoken answer.
     If the legacy module lacks tests, I start by writing characterization tests that capture its current input-output behavior—even its edge cases. Next, I profile the code using tools like `cProfile` in Python or flamegraphs to find the actual bottlenecks rather than guessing. Then I apply targeted improvements—like replacing O(n²) nested loops with hash maps, eliminating redundant I/O, or breaking monolithic functions into clean, single-responsibility helpers—running tests after every small change.
 
     This guarantees zero regressions in output consistency while measurably improving both runtime speed and readability for future contributors.
+
+    ```python
+    # Profile first: python -m cProfile -s cumtime my_script.py
+
+    # Before: O(n²) -> `in` on a list scans every item
+    def common_items(a, b):
+        return [x for x in a if x in b]
+
+    # After: O(n) -> `in` on a set is O(1)
+    def common_items(a, b):
+        b_set = set(b)
+        return [x for x in a if x in b_set]
+    ```
 
     **[⬆ Back to Top](#table-of-contents)**
 
@@ -700,7 +1176,15 @@ Aim for **30–60 seconds** per spoken answer.
 
     Understanding both worlds helps me write much faster Python—for instance, knowing when Python's object overhead is slowing down a loop and offloading that work to C-backed libraries or compiled extensions.
 
-    **📝 Correction:** The original said C++/Rust data has "zero runtime overhead". That overstates it. The accurate claim is no per-object header and no garbage collector, which the answer now says.
+    ```rust
+    let s1 = String::from("hi");
+    let s2 = s1;              // ownership MOVES to s2
+    // println!("{}", s1);    // compile error: s1 was moved
+
+    let s3 = &s2;             // borrow: read-only reference, no copy
+    println!("{} {}", s2, s3);
+    // s2 is freed automatically when it goes out of scope: no GC needed
+    ```
 
     **[⬆ Back to Top](#table-of-contents)**
 
