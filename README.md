@@ -34,11 +34,11 @@ Aim for **30–60 seconds** per spoken answer.
 
 1.  ### What are Python's built-in data types?
 
-    Python has several core built-in data types grouped by how they store data—most commonly numeric, sequence, mapping, set, boolean, and None types.
+    Python has several core built-in data types grouped by how they store data: most commonly numeric, sequence, mapping, set, boolean, and None types.
 
     For numbers, we have `int`, `float`, and `complex`. For ordered sequences, we use `str`, `list`, and `tuple`. For key-value lookups, there's `dict`, and for unique unordered collections, there's `set` and its immutable version, `frozenset`.
 
-    Finally, we have `bool` for True/False logic and `NoneType` to represent the absence of a value. In interviews, I always like to group them into mutable types—like lists, dicts, and sets—versus immutable types like strings, tuples, and numbers.
+    Finally, we have `bool` for True/False logic and `NoneType` to represent the absence of a value. In interviews, I always like to group them into mutable types, like lists, dicts, and sets, versus immutable types like strings, tuples, and numbers.
 
     | Category | Types |
     | --- | --- |
@@ -69,9 +69,9 @@ Aim for **30–60 seconds** per spoken answer.
 
     The main core difference between a tuple and a list is mutability. A list is mutable, meaning you can modify, add, or remove elements after it's created, while a tuple is immutable, so once it's defined, it cannot be changed.
 
-    Because of this, tuples have a fixed size in memory, which makes them slightly faster to iterate over and more memory-efficient than lists, which have to over-allocate memory to grow dynamically. Also, because tuples are immutable, they are hashable—meaning they can be used as dictionary keys or inside sets, whereas lists cannot.
+    Because of this, tuples have a fixed size in memory, which makes them slightly faster to iterate over and more memory-efficient than lists, which have to over-allocate memory to grow dynamically. Also, because tuples are immutable, they are hashable, meaning they can be used as dictionary keys or inside sets, whereas lists cannot.
 
-    So in practice, I use a list when I'm working with dynamic data that needs to change, like items in a shopping cart, and I use a tuple when I want to protect fixed, read-only data—like database configurations or coordinates—from accidental modification.
+    So in practice, I use a list when I'm working with dynamic data that needs to change, like items in a shopping cart, and I use a tuple when I want to protect fixed, read-only data, like database configurations or coordinates, from accidental modification.
 
     **Quick comparison:**
 
@@ -108,7 +108,7 @@ Aim for **30–60 seconds** per spoken answer.
 
     The core difference is that `==` checks for value equality, whereas `is` checks for reference identity.
 
-    When you use `==`, Python checks whether two objects have the same data or content (under the hood, it calls the `__eq__()` method). When you use `is`, Python checks whether both variables point to the exact same object in memory—meaning they share the same `id()`.
+    When you use `==`, Python checks whether two objects have the same data or content (under the hood, it calls the `__eq__()` method). When you use `is`, Python checks whether both variables point to the exact same object in memory, meaning they share the same `id()`.
 
     For example, two separate lists `[1, 2]` and `[1, 2]` are equal with `==`, but `is` returns `False` because they live at different memory addresses. In real code, I use `==` for comparing values, and reserve `is` strictly for checking singletons like `if x is None:`.
 
@@ -134,7 +134,7 @@ Aim for **30–60 seconds** per spoken answer.
 
     Under the hood, it is implemented as a hash table, which gives it an average O(1) constant-time complexity for inserting, deleting, and retrieving values by key. Since Python 3.7, dictionaries also officially preserve insertion order, and they require all keys to be unique and hashable (immutable), while values can be any data type.
 
-    It's one of the most heavily used structures in Python—I reach for it whenever I need fast lookups, frequency counting, caching, or representing structured JSON-like records.
+    It's one of the most heavily used structures in Python. I reach for it whenever I need fast lookups, frequency counting, caching, or representing structured JSON-like records.
 
     ```python
     user = {"name": "Aarav", "age": 25}
@@ -152,7 +152,7 @@ Aim for **30–60 seconds** per spoken answer.
 
 5.  ### What is the main benefit of using a dictionary?
 
-    The biggest benefit is O(1) average-time complexity for lookups, insertions, and deletions regardless of how large the dataset grows. Instead of scanning through every element like you would in a list—which takes O(n) time—a dictionary hashes the key to jump directly to its memory slot. Plus, since Python 3.7, it preserves insertion order while keeping that O(1) speed.
+    The biggest benefit is O(1) average-time complexity for lookups, insertions, and deletions regardless of how large the dataset grows. Instead of scanning through every element like you would in a list, which takes O(n) time, a dictionary hashes the key to jump directly to its memory slot. Plus, since Python 3.7, it preserves insertion order while keeping that O(1) speed.
 
     ```python
     users_list = [("u1", "Aarav"), ("u2", "Priya")]
@@ -166,9 +166,9 @@ Aim for **30–60 seconds** per spoken answer.
 
 6.  ### What can be used as keys in a dictionary? Why?
 
-    Any hashable object can be used as a dictionary key in Python—which generally means immutable built-in types like strings, integers, floats, booleans, and tuples (provided the tuple only contains immutable elements).
+    Any hashable object can be used as a dictionary key in Python, which generally means immutable built-in types like strings, integers, floats, booleans, and tuples (provided the tuple only contains immutable elements).
 
-    Under the hood, Python dictionaries are implemented as hash tables. When you insert a key, Python runs `hash()` on it to compute a memory slot for O(1) constant-time lookup. If you used a mutable object like a list or dict as a key and modified it later, its hash value would change—meaning Python wouldn't be able to find it again in memory.
+    Under the hood, Python dictionaries are implemented as hash tables. When you insert a key, Python runs `hash()` on it to compute a memory slot for O(1) constant-time lookup. If you used a mutable object like a list or dict as a key and modified it later, its hash value would change, meaning Python wouldn't be able to find it again in memory.
 
     Interestingly, instances of custom classes are also hashable by default because their hash is based on their memory ID, unless you override `__eq__` without defining `__hash__`.
 
@@ -196,9 +196,9 @@ Aim for **30–60 seconds** per spoken answer.
 
     Both `for` and `while` loops are used for iteration, but you choose between them based on whether you know how many times you need to loop.
 
-    A `for` loop iterates directly over the items of any iterable—like a list, string, or generator—fetching one item at a time until the sequence ends. A `while` loop repeats a block of code as long as a specific boolean condition remains `True`, checking that condition before every pass.
+    A `for` loop iterates directly over the items of any iterable (like a list, string, or generator), fetching one item at a time until the sequence ends. A `while` loop repeats a block of code as long as a specific boolean condition remains `True`, checking that condition before every pass.
 
-    So I use a `for` loop for definite iteration over collections, and a `while` loop for indefinite iteration—like polling an API or waiting for valid user input—making sure there's always a clear exit condition to avoid an infinite loop.
+    So I use a `for` loop for definite iteration over collections, and a `while` loop for indefinite iteration, like polling an API or waiting for valid user input, making sure there's always a clear exit condition to avoid an infinite loop.
 
     ```python
     for fruit in ["apple", "banana", "mango"]:   # definite: walk a collection
@@ -215,7 +215,7 @@ Aim for **30–60 seconds** per spoken answer.
 
     You exit a loop prematurely using the `break` statement.
 
-    As soon as Python hits `break` inside a `for` or `while` loop, it immediately terminates that innermost loop and jumps straight to the first line of code after the loop block—skipping any remaining iterations.
+    As soon as Python hits `break` inside a `for` or `while` loop, it immediately terminates that innermost loop and jumps straight to the first line of code after the loop block, skipping any remaining iterations.
 
     It's super useful when searching for an item in a large list; once you find a match, calling `break` saves unnecessary CPU work.
 
@@ -231,9 +231,9 @@ Aim for **30–60 seconds** per spoken answer.
 
     The `continue` statement is used inside loops to skip the rest of the current iteration and jump straight to the next one.
 
-    Unlike `break`, which exits the entire loop, `continue` keeps the loop running—it simply bypasses any code written below it for that specific item.
+    Unlike `break`, which exits the entire loop, `continue` keeps the loop running. It simply bypasses any code written below it for that specific item.
 
-    I use it as an early-exit guard clause inside loops—for example, skipping `None` values or invalid records at the top of a loop so the main processing logic stays clean and un-nested.
+    I use it as an early-exit guard clause inside loops, for example, skipping `None` values or invalid records at the top of a loop so the main processing logic stays clean and un-nested.
 
     ```python
     for x in range(10):
@@ -247,7 +247,7 @@ Aim for **30–60 seconds** per spoken answer.
 
     Python's `range()` function generates an immutable sequence of integers, most commonly used to control how many times a `for` loop runs.
 
-    It takes up to three arguments—`start`, `stop`, and `step`—and generates numbers starting from `start` up to, but excluding, `stop`. Importantly, in Python 3, `range()` doesn't create a full list in memory; it returns a lazy range object that calculates numbers on the fly.
+    It takes up to three arguments (`start`, `stop`, and `step`) and generates numbers starting from `start` up to, but excluding, `stop`. Importantly, in Python 3, `range()` doesn't create a full list in memory; it returns a lazy range object that calculates numbers on the fly.
 
     Because of that lazy behavior, `range(10_000_000)` uses almost zero memory, making it fast and lightweight for large loops.
 
@@ -267,7 +267,7 @@ Aim for **30–60 seconds** per spoken answer.
 
     List comprehensions are a concise, readable, and 'Pythonic' way to create a new list from an existing iterable in a single line of code.
 
-    They combine a loop, an expression, and an optional `if` filter inside square brackets—like `[x**2 for x in range(10) if x % 2 == 0]`. Under the hood, they are also slightly faster than a standard `for` loop because they avoid repeated `.append()` method calls.
+    They combine a loop, an expression, and an optional `if` filter inside square brackets, like `[x**2 for x in range(10) if x % 2 == 0]`. Under the hood, they are also slightly faster than a standard `for` loop because they avoid repeated `.append()` method calls.
 
     I use them for simple transformations and filtering, though if the logic gets too complex or nested, I switch back to a regular `for` loop to keep the code easy to read.
 
@@ -295,9 +295,9 @@ Aim for **30–60 seconds** per spoken answer.
 
     A lambda function is a small, anonymous, single-expression function defined using the `lambda` keyword instead of `def`.
 
-    It can accept any number of arguments, but it's restricted to a single expression whose result is automatically returned—for example, `lambda x: x**2`.
+    It can accept any number of arguments, but it's restricted to a single expression whose result is automatically returned, for example, `lambda x: x**2`.
 
-    I mainly use them for short, throwaway callbacks passed into higher-order functions like `sorted()`, `map()`, or `filter()`—such as sorting a list of dictionaries by a specific key—where writing a full `def` function would be overkill.
+    I mainly use them for short, throwaway callbacks passed into higher-order functions like `sorted()`, `map()`, or `filter()`, such as sorting a list of dictionaries by a specific key, where writing a full `def` function would be overkill.
 
     ```python
     square = lambda x: x**2
@@ -313,7 +313,7 @@ Aim for **30–60 seconds** per spoken answer.
 
     The core difference is that `return` terminates a function completely, whereas `yield` pauses it and saves its state.
 
-    When a function hits `return`, it sends a single value back to the caller and destroys its local variables. When a function hits `yield`, it turns into a generator—it hands back a value, freezes its local state in memory, and picks up right where it left off the next time it's called.
+    When a function hits `return`, it sends a single value back to the caller and destroys its local variables. When a function hits `yield`, it turns into a generator: it hands back a value, freezes its local state in memory, and picks up right where it left off the next time it's called.
 
     So I use `return` when I need a single final result, and `yield` when I want to stream a sequence of values efficiently over time.
 
@@ -360,7 +360,7 @@ Aim for **30–60 seconds** per spoken answer.
 
     `*args` and `**kwargs` are special syntax used in function definitions to allow a function to accept a variable number of arguments when you don't know upfront how many inputs will be passed.
 
-    The single asterisk `*args` collects any extra positional arguments into a tuple, while the double asterisk `**kwargs` collects any extra keyword arguments into a dictionary. The names `args` and `kwargs` are just conventions—it's actually the single and double asterisks that do the unpacking and packing.
+    The single asterisk `*args` collects any extra positional arguments into a tuple, while the double asterisk `**kwargs` collects any extra keyword arguments into a dictionary. The names `args` and `kwargs` are just conventions. It's actually the single and double asterisks that do the unpacking and packing.
 
     I use them frequently when writing wrappers, decorators, or when subclassing and passing arguments up to a parent class's `__init__` method via `super().__init__(*args, **kwargs)`.
 
@@ -409,7 +409,7 @@ Aim for **30–60 seconds** per spoken answer.
 
     You put the risky code inside the `try` block, and catch specific exceptions in the `except` block. If no error happens, the `else` block runs, and regardless of whether an error occurred or not, the `finally` block always executes.
 
-    In practice, I always catch specific exceptions—like `ValueError` or `KeyError`—rather than a bare `except:`, and I use `finally` (or a `with` context manager) to clean up resources like closing database connections or files.
+    In practice, I always catch specific exceptions (like `ValueError` or `KeyError`) rather than a bare `except:`, and I use `finally` (or a `with` context manager) to clean up resources like closing database connections or files.
 
     ```python
     def parse_age(text):
@@ -435,7 +435,7 @@ Aim for **30–60 seconds** per spoken answer.
 
     In Python, `self` represents the specific instance of the class being worked on. It acts as a reference that allows an object to access its own attributes and methods.
 
-    When you create multiple objects from the same class, they all share the same blueprint and methods. `self` is how Python keeps each object's data separate. Whenever you call a method on an object—like `car1.drive()`—Python automatically passes `car1` as the first argument to that method behind the scenes, which is why we explicitly write `self` as the first parameter in class method definitions.
+    When you create multiple objects from the same class, they all share the same blueprint and methods. `self` is how Python keeps each object's data separate. Whenever you call a method on an object, like `car1.drive()`, Python automatically passes `car1` as the first argument to that method behind the scenes, which is why we explicitly write `self` as the first parameter in class method definitions.
 
     Without `self`, a method wouldn't know which object's variables to read or update, and any variables defined inside a method would just be treated as temporary local variables rather than being saved to that specific object.
 
@@ -462,9 +462,9 @@ Aim for **30–60 seconds** per spoken answer.
 
     The main difference between `@classmethod` and `@staticmethod` comes down to what state they can access inside a class. A class method takes `cls` as its first parameter and has access to the class itself, whereas a static method takes neither `self` nor `cls` and behaves like a regular standalone function that just happens to live inside the class.
 
-    Because a `@classmethod` receives `cls`, it can read or modify class-level variables that affect all instances, and it works cleanly with inheritance. A `@staticmethod`, on the other hand, cannot modify object state or class state—it only works with the arguments you explicitly pass into it.
+    Because a `@classmethod` receives `cls`, it can read or modify class-level variables that affect all instances, and it works cleanly with inheritance. A `@staticmethod`, on the other hand, cannot modify object state or class state. It only works with the arguments you explicitly pass into it.
 
-    So in practice, I use `@classmethod` most often to create alternative constructors—like creating a `User` object from a JSON string or a birth year—and I use `@staticmethod` for utility or helper functions that logically belong to the class, like validating an email format or checking if a date is a workday.
+    So in practice, I use `@classmethod` most often to create alternative constructors, like creating a `User` object from a JSON string or a birth year, and I use `@staticmethod` for utility or helper functions that logically belong to the class, like validating an email format or checking if a date is a workday.
 
     | Feature | Instance Method | `@classmethod` | `@staticmethod` |
     | --- | --- | --- | --- |
@@ -507,11 +507,11 @@ Aim for **30–60 seconds** per spoken answer.
 
 20. ### What is a generator, and how do you use it?
 
-    A generator is a special type of iterator that produces values lazily—one at a time—instead of computing and storing an entire sequence in memory upfront.
+    A generator is a special type of iterator that produces values lazily, one at a time, instead of computing and storing an entire sequence in memory upfront.
 
     You create one just like a normal function, except you use the `yield` keyword instead of `return`, or you can use generator expressions with parentheses. Each time `next()` is called on it, it runs until it hits `yield`, pauses its local state, and resumes from that exact spot on the next call.
 
-    They are essential for memory efficiency—for example, when reading a massive 10GB log file line by line without crashing your RAM.
+    They are essential for memory efficiency, for example, when reading a massive 10GB log file line by line without crashing your RAM.
 
     ```python
     def my_generator():
@@ -573,9 +573,9 @@ Aim for **30–60 seconds** per spoken answer.
 
     A decorator in Python is a design pattern that lets you add extra functionality to an existing function or class without modifying its original source code.
 
-    It works because functions in Python are first-class objects—meaning you can pass them as arguments and return them from other functions. Under the hood, a decorator is simply a function that takes another function as input, wraps it inside an inner function to run code before or after it, and returns that new wrapper function. When we use the `@decorator_name` syntax above a function, it's just clean syntactic sugar for writing `func = decorator_name(func)`.
+    It works because functions in Python are first-class objects, meaning you can pass them as arguments and return them from other functions. Under the hood, a decorator is simply a function that takes another function as input, wraps it inside an inner function to run code before or after it, and returns that new wrapper function. When we use the `@decorator_name` syntax above a function, it's just clean syntactic sugar for writing `func = decorator_name(func)`.
 
-    In real-world projects, I use decorators to keep cross-cutting concerns out of my core business logic—for example, handling user authentication in web frameworks, logging execution times, caching results, or retrying failed API calls.
+    In real-world projects, I use decorators to keep cross-cutting concerns out of my core business logic, for example, handling user authentication in web frameworks, logging execution times, caching results, or retrying failed API calls.
 
     Interviewers frequently ask you to write a simple logging or timer decorator. Keep this template memorized:
 
@@ -615,7 +615,7 @@ Aim for **30–60 seconds** per spoken answer.
 
     The difference between a shallow copy and a deep copy comes down to how nested objects inside a collection are handled when you duplicate it.
 
-    A shallow copy—created via `copy.copy()` or `.copy()`—creates a new outer container, but fills it with references to the same nested inner objects. A deep copy—created via `copy.deepcopy()`—recursively clones everything, creating completely independent copies of both the outer container and every nested object inside it.
+    A shallow copy (created via `copy.copy()` or `.copy()`) creates a new outer container, but fills it with references to the same nested inner objects. A deep copy (created via `copy.deepcopy()`) recursively clones everything, creating completely independent copies of both the outer container and every nested object inside it.
 
     So if I have a list of lists and mutate an inner element in a shallow copy, the original list also changes. I use a shallow copy for flat data to save memory, and a deep copy when working with nested JSON or state objects where I need complete isolation.
 
@@ -636,9 +636,9 @@ Aim for **30–60 seconds** per spoken answer.
 
 24. ### Explain context managers.
 
-    A context manager is a construct in Python—most commonly used with the `with` statement—that automatically handles setup and teardown logic around a block of code.
+    A context manager is a construct in Python, most commonly used with the `with` statement, that automatically handles setup and teardown logic around a block of code.
 
-    Under the hood, a context manager is any object that implements two dunder methods: `__enter__()`, which runs when entering the `with` block and acquires the resource, and `__exit__()`, which is guaranteed to run when leaving the block—even if an exception occurs inside it.
+    Under the hood, a context manager is any object that implements two dunder methods: `__enter__()`, which runs when entering the `with` block and acquires the resource, and `__exit__()`, which is guaranteed to run when leaving the block, even if an exception occurs inside it.
 
     The classic example is `with open('file.txt') as f:`, which ensures the file is always closed properly without needing verbose `try...finally` boilerplate. In real projects, I also write custom context managers using `@contextmanager` to manage database transactions, locks, or temporary environment states.
 
@@ -681,7 +681,7 @@ Aim for **30–60 seconds** per spoken answer.
 
     **💡 Strategy:** Never just name one. Pick 2–3 contrasting containers (`dict`, `collections.deque`, and `set` or `defaultdict`) and explain *why* based on Big-O complexity and real-world use cases.
 
-    My top favorites are `dict`, `collections.deque`, and `set`. I rely heavily on `dict` because its hash table implementation gives O(1) average-time lookups while preserving insertion order. Whenever I'm building queues, sliding windows, or BFS algorithms, `deque` is my go-to because it gives O(1) appends and pops from both ends—unlike a list where `pop(0)` is O(n). And for fast membership testing or deduplicating large datasets, `set` keeps the code clean and O(1) fast.
+    My top favorites are `dict`, `collections.deque`, and `set`. I rely heavily on `dict` because its hash table implementation gives O(1) average-time lookups while preserving insertion order. Whenever I'm building queues, sliding windows, or BFS algorithms, `deque` is my go-to because it gives O(1) appends and pops from both ends, unlike a list where `pop(0)` is O(n). And for fast membership testing or deduplicating large datasets, `set` keeps the code clean and O(1) fast.
 
     ```python
     from collections import Counter, defaultdict, deque
@@ -702,7 +702,7 @@ Aim for **30–60 seconds** per spoken answer.
 
 26. ### Explain containers like lists and dictionaries, and when to use each.
 
-    Containers in Python are objects that hold references to other objects. A `list` is an ordered, mutable dynamic array—it's best when order matters, duplicates are allowed, and you need to access items by integer index or iterate sequentially. A `dict` is a mutable key-value mapping backed by a hash table—I use it whenever I need to associate unique keys with values for instant lookups, grouping, or counting.
+    Containers in Python are objects that hold references to other objects. A `list` is an ordered, mutable dynamic array. It's best when order matters, duplicates are allowed, and you need to access items by integer index or iterate sequentially. A `dict` is a mutable key-value mapping backed by a hash table. I use it whenever I need to associate unique keys with values for instant lookups, grouping, or counting.
 
     ```python
     tasks = ["write", "test", "deploy"]    # order matters, index access
@@ -716,11 +716,11 @@ Aim for **30–60 seconds** per spoken answer.
 
 27. ### What is `deque`, and how is it different from a list?
 
-    `deque`—pronounced 'deck' and short for double-ended queue—is a high-performance container from Python's `collections` module designed for fast appends and pops from both ends.
+    `deque` (pronounced 'deck', short for double-ended queue) is a high-performance container from Python's `collections` module designed for fast appends and pops from both ends.
 
-    A standard Python list is fast at the right end (`append()` and `pop()` are O(1)), but inserting or removing from the left end (`insert(0, x)` or `pop(0)`) is slow—O(n)—because Python has to shift every remaining element in memory. `deque` is implemented as a doubly linked list of blocks under the hood, making `appendleft()` and `popleft()` true O(1) constant-time operations.
+    A standard Python list is fast at the right end (`append()` and `pop()` are O(1)), but inserting or removing from the left end (`insert(0, x)` or `pop(0)`) is slow, O(n), because Python has to shift every remaining element in memory. `deque` is implemented as a doubly linked list of blocks under the hood, making `appendleft()` and `popleft()` true O(1) constant-time operations.
 
-    So whenever I'm implementing a FIFO queue, a Breadth-First Search (BFS) algorithm, or a sliding window—where I need to add and remove from both ends—I always use `deque` instead of a list.
+    So whenever I'm implementing a FIFO queue, a Breadth-First Search (BFS) algorithm, or a sliding window, where I need to add and remove from both ends, I always use `deque` instead of a list.
 
     | Operation | `list` | `deque` |
     | --- | --- | --- |
@@ -749,9 +749,9 @@ Aim for **30–60 seconds** per spoken answer.
 
 28. ### What is the difference between an array and a list?
 
-    The main difference is that a Python list can hold elements of different data types (heterogeneous), whereas an array—from Python's `array` module or NumPy—only stores elements of the same data type (homogeneous).
+    The main difference is that a Python list can hold elements of different data types (heterogeneous), whereas an array, from Python's `array` module or NumPy, only stores elements of the same data type (homogeneous).
 
-    Under the hood, a Python list actually stores an array of pointers to objects scattered across memory, which gives it flexibility to mix integers, strings, and objects, but adds significant memory overhead. An array stores raw, contiguous values directly in memory—just like in C—making it far more compact and much faster for numerical operations.
+    Under the hood, a Python list actually stores an array of pointers to objects scattered across memory, which gives it flexibility to mix integers, strings, and objects, but adds significant memory overhead. An array stores raw, contiguous values directly in memory, just like in C, making it far more compact and much faster for numerical operations.
 
     So I use a standard list for everyday general-purpose collections, and I reach for NumPy arrays whenever I'm doing heavy math, matrix operations, or processing large numerical datasets.
 
@@ -776,11 +776,11 @@ Aim for **30–60 seconds** per spoken answer.
 
 29. ### What is a Global Interpreter Lock (GIL)?
 
-    The GIL, or Global Interpreter Lock, is a mutex in CPython—the standard Python implementation—that allows only one thread to execute Python bytecode at a time, even on multi-core processors.
+    The GIL, or Global Interpreter Lock, is a mutex in CPython, the standard Python implementation, that allows only one thread to execute Python bytecode at a time, even on multi-core processors.
 
     It exists primarily to protect Python's memory management, which relies on reference counting; without the GIL, two threads could simultaneously modify an object's reference count and cause memory leaks or crashes. However, because of this lock, multi-threaded Python programs cannot run CPU-bound tasks in true parallel.
 
-    In practice, the GIL isn't a bottleneck for I/O-bound tasks like network requests or database queries—because threads release the GIL while waiting—but for heavy CPU-bound tasks, I bypass the GIL using the `multiprocessing` module instead.
+    In practice, the GIL isn't a bottleneck for I/O-bound tasks like network requests or database queries, because threads release the GIL while waiting, but for heavy CPU-bound tasks, I bypass the GIL using the `multiprocessing` module instead.
 
     Since Python 3.13 there's also an optional free-threaded build without the GIL (PEP 703), officially supported from Python 3.14, but the default CPython build still has the GIL.
 
@@ -790,7 +790,7 @@ Aim for **30–60 seconds** per spoken answer.
 
     Both are used for concurrency in Python, but multithreading runs multiple threads within a single process sharing the same memory space, while multiprocessing spawns separate processes, each with its own Python interpreter and isolated memory.
 
-    Because threads share memory, switching between them is lightweight and fast—however, in Python, they are restricted by the GIL so only one thread runs bytecode at a time. Multiprocessing creates separate OS processes, which bypasses the GIL completely and enables true parallel execution across multiple CPU cores, though at the cost of higher memory usage and slower inter-process communication.
+    Because threads share memory, switching between them is lightweight and fast. However, in Python, they are restricted by the GIL so only one thread runs bytecode at a time. Multiprocessing creates separate OS processes, which bypasses the GIL completely and enables true parallel execution across multiple CPU cores, though at the cost of higher memory usage and slower inter-process communication.
 
     As a rule of thumb, I use multithreading (or `asyncio`) for I/O-bound work like scraping APIs or reading files, and multiprocessing for CPU-bound work like image processing, data crunching, or machine learning.
 
@@ -817,7 +817,7 @@ Aim for **30–60 seconds** per spoken answer.
 
 31. ### What happens when you append to a Python list that has no remaining capacity?
 
-    Because a Python list is implemented as a contiguous dynamic array of object pointers, running out of capacity triggers a reallocation and over-allocation step. CPython allocates a larger contiguous block of memory—growing capacity by roughly 12.5% (about 1.125x) using the formula `(newsize + (newsize >> 3) + 6) & ~3`—copies all existing object pointers over to the new block, frees the old block, and inserts the new item. While a single resize takes O(n) time, over-allocating ensures that `.append()` remains O(1) amortized time.
+    Because a Python list is implemented as a contiguous dynamic array of object pointers, running out of capacity triggers a reallocation and over-allocation step. CPython allocates a larger contiguous block of memory, growing capacity by roughly 12.5% (about 1.125x) using the formula `(newsize + (newsize >> 3) + 6) & ~3`, copies all existing object pointers over to the new block, frees the old block, and inserts the new item. While a single resize takes O(n) time, over-allocating ensures that `.append()` remains O(1) amortized time.
 
     ```python
     import sys
@@ -842,7 +842,7 @@ Aim for **30–60 seconds** per spoken answer.
 
 32. ### What happens when you append to an empty Python list?
 
-    When you initialize an empty list `[]`, CPython optimizes memory by allocating zero slots for the underlying pointer array—only the base `PyListObject` header exists. The moment you call `.append()` for the very first time, CPython allocates an initial buffer of 4 element slots (not just 1), places the pointer to your item in index 0, and leaves 3 extra slots pre-allocated so the next three appends don't trigger another memory allocation.
+    When you initialize an empty list `[]`, CPython optimizes memory by allocating zero slots for the underlying pointer array. Only the base `PyListObject` header exists. The moment you call `.append()` for the very first time, CPython allocates an initial buffer of 4 element slots (not just 1), places the pointer to your item in index 0, and leaves 3 extra slots pre-allocated so the next three appends don't trigger another memory allocation.
 
     ```python
     import sys
@@ -858,7 +858,7 @@ Aim for **30–60 seconds** per spoken answer.
 
 33. ### What is generator contravariance?
 
-    In Python static typing (`typing.Generator[YieldType, SendType, ReturnType]`), a generator takes three type parameters—and `SendType` is contravariant because it represents data sent into the generator via `.send()`. While `YieldType` and `ReturnType` are covariant (what comes out), `SendType` is contravariant because if a caller expects to send a `Dog` into a generator, a generator that accepts any `Animal` (a supertype) can safely handle it. That's why a `Generator[int, Animal, None]` can be used wherever a `Generator[int, Dog, None]` is expected.
+    In Python static typing (`typing.Generator[YieldType, SendType, ReturnType]`), a generator takes three type parameters, and `SendType` is contravariant because it represents data sent into the generator via `.send()`. While `YieldType` and `ReturnType` are covariant (what comes out), `SendType` is contravariant because if a caller expects to send a `Dog` into a generator, a generator that accepts any `Animal` (a supertype) can safely handle it. That's why a `Generator[int, Animal, None]` can be used wherever a `Generator[int, Dog, None]` is expected.
 
     ```python
     from typing import Generator
@@ -882,7 +882,7 @@ Aim for **30–60 seconds** per spoken answer.
 
 34. ### Are you familiar with PEP 632?
 
-    Yes—PEP 632 is the proposal that officially deprecated the legacy `distutils` module in Python 3.10 and scheduled its complete removal in Python 3.12. `distutils` was unmaintained for years and lacked modern packaging features, so PEP 632 pushed the ecosystem to migrate to modern build backends like `setuptools`, `hatchling`, or `pyproject.toml`-based workflows.
+    Yes, PEP 632 is the proposal that officially deprecated the legacy `distutils` module in Python 3.10 and scheduled its complete removal in Python 3.12. `distutils` was unmaintained for years and lacked modern packaging features, so PEP 632 pushed the ecosystem to migrate to modern build backends like `setuptools`, `hatchling`, or `pyproject.toml`-based workflows.
 
     **💡 Tip:** If you ever don't recall a specific PEP number in an interview, never bluff. Say: *"I don't recall that exact PEP number off the top of my head, though if it relates to [topic], here's how I approach it..."*
 
@@ -975,7 +975,7 @@ Aim for **30–60 seconds** per spoken answer.
 
 38. ### Stack vs. Queue?
 
-    A Stack is LIFO (Last-In, First-Out)—used in function call stacks, undo features, and bracket matching. A Queue is FIFO (First-In, First-Out)—used in task scheduling and BFS. In Python, I use `collections.deque` for O(1) operations on both.
+    A Stack is LIFO (Last-In, First-Out), used in function call stacks, undo features, and bracket matching. A Queue is FIFO (First-In, First-Out), used in task scheduling and BFS. In Python, I use `collections.deque` for O(1) operations on both.
 
     ```python
     from collections import deque
@@ -1032,12 +1032,12 @@ Aim for **30–60 seconds** per spoken answer.
 
 41. ### Unit vs. Integration Testing?
 
-    Unit tests verify individual functions in isolation—using mocks for databases or APIs—so they run fast and pinpoint exact bugs. Integration tests verify that multiple components or services work together properly end-to-end. In practice, I follow the testing pyramid: heavy unit test coverage for edge cases, plus key integration and regression tests before merging.
+    Unit tests verify individual functions in isolation, using mocks for databases or APIs, so they run fast and pinpoint exact bugs. Integration tests verify that multiple components or services work together properly end-to-end. In practice, I follow the testing pyramid: heavy unit test coverage for edge cases, plus key integration and regression tests before merging.
 
     **Key testing points to hit:**
 
     - **Types of tests:** Unit tests (isolated functions using `pytest` or `unittest`), integration tests (components/APIs working together), and regression tests (ensuring bug fixes stay fixed).
-    - **How you test:** Mocking/stubbing external APIs and databases (`unittest.mock`), testing edge cases (empty inputs, nulls, boundary values, large inputs), and Test-Driven Development (TDD)—writing a failing test before fixing a bug.
+    - **How you test:** Mocking/stubbing external APIs and databases (`unittest.mock`), testing edge cases (empty inputs, nulls, boundary values, large inputs), and Test-Driven Development (TDD): writing a failing test before fixing a bug.
 
     ```python
     # app.py
@@ -1076,7 +1076,7 @@ Aim for **30–60 seconds** per spoken answer.
 
 43. ### What are mocks and fixtures?
 
-    Mocks simulate external dependencies like network calls or databases so unit tests stay fast and deterministic. Fixtures—like in `pytest`—provide reusable setup and teardown data states so tests stay clean and DRY.
+    Mocks simulate external dependencies like network calls or databases so unit tests stay fast and deterministic. Fixtures, like in `pytest`, provide reusable setup and teardown data states so tests stay clean and DRY.
 
     ```python
     import pytest
@@ -1129,7 +1129,7 @@ Aim for **30–60 seconds** per spoken answer.
 
     My golden rule for refactoring legacy code is: never optimize or restructure without a safety net of automated tests first.
 
-    If the legacy module lacks tests, I start by writing characterization tests that capture its current input-output behavior—even its edge cases. Next, I profile the code using tools like `cProfile` in Python or flamegraphs to find the actual bottlenecks rather than guessing. Then I apply targeted improvements—like replacing O(n²) nested loops with hash maps, eliminating redundant I/O, or breaking monolithic functions into clean, single-responsibility helpers—running tests after every small change.
+    If the legacy module lacks tests, I start by writing characterization tests that capture its current input-output behavior, even its edge cases. Next, I profile the code using tools like `cProfile` in Python or flamegraphs to find the actual bottlenecks rather than guessing. Then I apply targeted improvements, like replacing O(n²) nested loops with hash maps, eliminating redundant I/O, or breaking monolithic functions into clean, single-responsibility helpers, and I run tests after every small change.
 
     This guarantees zero regressions in output consistency while measurably improving both runtime speed and readability for future contributors.
 
@@ -1152,7 +1152,7 @@ Aim for **30–60 seconds** per spoken answer.
 
     In an open-source or production environment, I prioritize correctness and readability first, and only introduce complex algorithmic optimizations when the input constraints demand it.
 
-    I begin by analyzing the input size constraints to determine the target Big-O complexity—for example, knowing whether an O(n log n) sort or an O(n) hash map/two-pointer approach is required to avoid timeouts. If trading extra memory for faster execution makes sense, I check memory limits first. Crucially, unlike competitive programming where short variable names are fine, in open-source code I encapsulate complex algorithms inside well-named helper functions with clear comments explaining the invariants.
+    I begin by analyzing the input size constraints to determine the target Big-O complexity, for example, knowing whether an O(n log n) sort or an O(n) hash map/two-pointer approach is required to avoid timeouts. If trading extra memory for faster execution makes sense, I check memory limits first. Crucially, unlike competitive programming where short variable names are fine, in open-source code I encapsulate complex algorithms inside well-named helper functions with clear comments explaining the invariants.
 
     That way, the solution hits optimal performance under heavy load while remaining easy for other maintainers to review and debug.
 
@@ -1162,9 +1162,9 @@ Aim for **30–60 seconds** per spoken answer.
 
     When reviewing a PR, I look beyond just syntax to check correctness, edge cases, maintainability, and adherence to project standards.
 
-    First, I verify that the code actually solves the linked issue and handles edge cases—like empty inputs, concurrency issues, or integer overflows—without introducing regressions. Second, I check that there are solid unit and integration tests covering the new logic. Third, I look at readability, naming, and whether any complex design choices are clearly documented.
+    First, I verify that the code actually solves the linked issue and handles edge cases, like empty inputs, concurrency issues, or integer overflows, without introducing regressions. Second, I check that there are solid unit and integration tests covering the new logic. Third, I look at readability, naming, and whether any complex design choices are clearly documented.
 
-    In my feedback, I always keep the tone constructive and collaborative—distinguishing between blocking issues like bugs and non-blocking style nitpicks so we keep PR momentum moving.
+    In my feedback, I always keep the tone constructive and collaborative, distinguishing between blocking issues like bugs and non-blocking style nitpicks so we keep PR momentum moving.
 
     **[⬆ Back to Top](#table-of-contents)**
 
@@ -1172,9 +1172,9 @@ Aim for **30–60 seconds** per spoken answer.
 
     The biggest shift is moving from automatic garbage collection and dynamic typing in Python to manual or compile-time memory ownership and static typing in C++ and Rust.
 
-    In Python, objects live on the heap, variables are references, and reference counting plus a cyclic garbage collector handle cleanup—which gives rapid development speed but adds memory overhead and GIL constraints. In C++ or Rust, values can live directly on the stack or be laid out contiguously on the heap, with no per-object header and no garbage collector; Rust specifically enforces memory safety at compile time through its ownership and borrowing rules, preventing data races and dangling pointers without needing a garbage collector.
+    In Python, objects live on the heap, variables are references, and reference counting plus a cyclic garbage collector handle cleanup, which gives rapid development speed but adds memory overhead and GIL constraints. In C++ or Rust, values can live directly on the stack or be laid out contiguously on the heap, with no per-object header and no garbage collector; Rust specifically enforces memory safety at compile time through its ownership and borrowing rules, preventing data races and dangling pointers without needing a garbage collector.
 
-    Understanding both worlds helps me write much faster Python—for instance, knowing when Python's object overhead is slowing down a loop and offloading that work to C-backed libraries or compiled extensions.
+    Understanding both worlds helps me write much faster Python, for instance, knowing when Python's object overhead is slowing down a loop and offloading that work to C-backed libraries or compiled extensions.
 
     ```rust
     let s1 = String::from("hi");
@@ -1194,7 +1194,7 @@ Aim for **30–60 seconds** per spoken answer.
 
 49. ### What is your primary programming language?
 
-    My primary language is Python 3—I use it extensively for backend development, data processing, and algorithmic problem-solving because of its rich standard library and rapid prototyping speed. Alongside Python, I'm comfortable working across statically typed and systems languages like [your 2nd language, e.g., C++ / Java / TypeScript], which makes it easy for me to navigate multi-language open-source repositories.
+    My primary language is Python 3. I use it extensively for backend development, data processing, and algorithmic problem-solving because of its rich standard library and rapid prototyping speed. Alongside Python, I'm comfortable working across statically typed and systems languages like [your 2nd language, e.g., C++ / Java / TypeScript], which makes it easy for me to navigate multi-language open-source repositories.
 
     **[⬆ Back to Top](#table-of-contents)**
 
@@ -1208,7 +1208,7 @@ Aim for **30–60 seconds** per spoken answer.
 
     Use **STAR** (Situation → Task → Action → Result) in about 50 seconds:
 
-    In my recent project [Context], we faced [Bug/Bottleneck]. I traced the root cause using [logs/profiling/`git bisect`], implemented [clean fix/algorithmic optimization], and added [unit/regression tests]—which improved [speed/reliability] with zero regressions.
+    In my recent project [Context], we faced [Bug/Bottleneck]. I traced the root cause using [logs/profiling/`git bisect`], implemented [clean fix/algorithmic optimization], and added [unit/regression tests], which improved [speed/reliability] with zero regressions.
 
     Highlight reading existing code, isolating the bug, writing tests, and measurable impact (e.g., "reduced API latency by 40%" or "eliminated a race condition").
 
